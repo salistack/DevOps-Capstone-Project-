@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevOps Capstone Project - End-to-End CI/CD Pipeline for Node.js">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">⚙️</span>
+          <span class="logo-text">DevOps<span class="accent">Pipeline</span></span>
+        </div>
+        <nav class="nav">
+          <a href="#pipeline" class="nav-link">Pipeline</a>
+          <a href="#stack" class="nav-link">Tech Stack</a>
+          <a href="#metrics" class="nav-link">Metrics</a>
+          <a href="/health" class="nav-link health-link">
+            <span class="health-dot"></span> Health
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">🚀 End-to-End DevOps Pipeline</div>
+      <h1 class="hero-title">
+        Continuous Delivery<br>
+        <span class="gradient-text">Made Simple</span>
+      </h1>
+      <p class="hero-description">
+        A production-ready Node.js application with automated CI/CD using Jenkins,
+        Docker containerization, AWS deployment, and real-time monitoring with Prometheus & Grafana.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-value" id="uptime">0s</span>
+          <span class="stat-label">Uptime</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value"><%= appVersion %></span>
+          <span class="stat-label">Version</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value"><%= environment %></span>
+          <span class="stat-label">Environment</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value"><%= hostname.substring(0, 12) %></span>
+          <span class="stat-label">Host</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline Section -->
+  <section id="pipeline" class="section">
+    <div class="container">
+      <h2 class="section-title">CI/CD Pipeline <span class="gradient-text">Stages</span></h2>
+      <p class="section-subtitle">Automated from commit to deployment</p>
+      <div class="pipeline-flow">
+        <div class="pipeline-stage">
+          <div class="stage-icon">📝</div>
+          <div class="stage-name">Code Push</div>
+          <div class="stage-detail">Git → GitHub</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-icon">🔨</div>
+          <div class="stage-name">Build</div>
+          <div class="stage-detail">Jenkins CI</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-icon">🧪</div>
+          <div class="stage-name">Test</div>
+          <div class="stage-detail">Jest + Lint</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-icon">🐳</div>
+          <div class="stage-name">Containerize</div>
+          <div class="stage-detail">Docker Build</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-icon">📦</div>
+          <div class="stage-name">Push</div>
+          <div class="stage-detail">Docker Hub</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-stage active">
+          <div class="stage-icon">🚀</div>
+          <div class="stage-name">Deploy</div>
+          <div class="stage-detail">AWS EC2</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section id="stack" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Tech <span class="gradient-text">Stack</span></h2>
+      <p class="section-subtitle">Industry-standard tools powering the pipeline</p>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <div class="stack-card-icon">🔀</div>
+          <h3>Git & GitHub</h3>
+          <p>Version control and source code management with branching strategies</p>
+          <span class="stack-tag">Source Control</span>
+        </div>
+        <div class="stack-card">
+          <div class="stack-card-icon">🏗️</div>
+          <h3>Jenkins</h3>
+          <p>CI/CD automation server running on EC2 for build and deploy pipelines</p>
+          <span class="stack-tag">CI/CD</span>
+        </div>
+        <div class="stack-card">
+          <div class="stack-card-icon">🐳</div>
+          <h3>Docker</h3>
+          <p>Application containerization with optimized multi-stage builds</p>
+          <span class="stack-tag">Containerization</span>
+        </div>
+        <div class="stack-card">
+          <div class="stack-card-icon">☁️</div>
+          <h3>AWS EC2</h3>
+          <p>Cloud infrastructure provisioning with Ubuntu instances</p>
+          <span class="stack-tag">Infrastructure</span>
+        </div>
+        <div class="stack-card">
+          <div class="stack-card-icon">📊</div>
+          <h3>Prometheus</h3>
+          <p>Time-series metrics collection from app and infrastructure</p>
+          <span class="stack-tag">Monitoring</span>
+        </div>
+        <div class="stack-card">
+          <div class="stack-card-icon">📈</div>
+          <h3>Grafana</h3>
+          <p>Beautiful dashboards for real-time monitoring and alerting</p>
+          <span class="stack-tag">Visualization</span>
+        </div>
+        <div class="stack-card">
+          <div class="stack-card-icon">🖥️</div>
+          <h3>Node Exporter</h3>
+          <p>System-level metrics for CPU, memory, disk, and network</p>
+          <span class="stack-tag">Metrics</span>
+        </div>
+        <div class="stack-card">
+          <div class="stack-card-icon">📜</div>
+          <h3>Bash & Cron</h3>
+          <p>Automated backup scripts and log rotation via scheduled jobs</p>
+          <span class="stack-tag">Automation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Section -->
+  <section id="metrics" class="section">
+    <div class="container">
+      <h2 class="section-title">Live <span class="gradient-text">Metrics</span></h2>
+      <p class="section-subtitle">Real-time application health and performance data</p>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon">💚</span>
+            <span class="metric-status healthy">Healthy</span>
+          </div>
+          <div class="metric-value" id="health-status">OK</div>
+          <div class="metric-label">Application Status</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon">⏱️</span>
+          </div>
+          <div class="metric-value" id="app-uptime">Loading...</div>
+          <div class="metric-label">Application Uptime</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon">🧠</span>
+          </div>
+          <div class="metric-value" id="memory-usage">Loading...</div>
+          <div class="metric-label">Memory Usage (RSS)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon">🔗</span>
+          </div>
+          <div class="metric-value"><a href="/metrics" style="color: inherit; text-decoration: underline;">/metrics</a></div>
+          <div class="metric-label">Prometheus Endpoint</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon">⚙️</span> DevOps<span class="accent">Pipeline</span>
+        </div>
+        <p class="footer-text">
+          DevOps Capstone Project — Built with Node.js, Docker, Jenkins, AWS, Prometheus & Grafana
+        </p>
+        <div class="footer-links">
+          <a href="/health">Health Check</a>
+          <a href="/metrics">Prometheus Metrics</a>
+          <a href="/api/info">API Info</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 DevOps Capstone. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Live metrics polling
+    async function fetchMetrics() {
+      try {
+        const res = await fetch('/health');
+        const data = await res.json();
+
+        // Format uptime
+        const totalSec = Math.floor(data.uptime);
+        const hours = Math.floor(totalSec / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        document.getElementById('app-uptime').textContent =
+          `${hours}h ${minutes}m ${seconds}s`;
+        document.getElementById('uptime').textContent =
+          `${hours}h ${minutes}m`;
+
+        // Memory
+        const rss = (data.memory.rss / 1024 / 1024).toFixed(1);
+        document.getElementById('memory-usage').textContent = `${rss} MB`;
+
+        document.getElementById('health-status').textContent = data.status.toUpperCase();
+      } catch (err) {
+        document.getElementById('health-status').textContent = 'ERROR';
+      }
+    }
+
+    fetchMetrics();
+    setInterval(fetchMetrics, 5000);
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

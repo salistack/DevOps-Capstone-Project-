@@ -1,0 +1,27 @@
+{
+  "name": "devops-capstone-app",
+  "version": "1.0.0",
+  "description": "DevOps Capstone Project - Node.js Web Application with end-to-end CI/CD pipeline",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --coverage --forceExit",
+    "lint": "eslint src/"
+  },
+  "keywords": ["devops", "capstone", "nodejs", "docker", "jenkins", "aws"],
+  "author": "DevOps Engineer",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "prom-client": "^15.1.0",
+    "winston": "^3.11.0",
+    "morgan": "^1.10.0",
+    "ejs": "^3.1.9"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.2"
+  }
+}
